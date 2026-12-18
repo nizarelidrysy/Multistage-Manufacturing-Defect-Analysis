@@ -1,11 +1,17 @@
 import pandas as pd
 
-from config import RAW_DATA_FILE
+from config import CLEAN_DATA_FILE, RAW_DATA_FILE
 
 
 def load_raw_data():
     """Load the raw manufacturing CSV file."""
     df = pd.read_csv(RAW_DATA_FILE)
+    return df
+
+
+def load_clean_data():
+    """Load the cleaned manufacturing CSV file."""
+    df = pd.read_csv(CLEAN_DATA_FILE, parse_dates=["time_stamp"])
     return df
 
 
